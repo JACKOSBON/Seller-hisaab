@@ -1,0 +1,7 @@
+{
+  "appId": "com.wemake.sellerhisaab",
+  "appName": "Seller Hisaab",
+  "webDir": "www",
+  "ios": { "contentInset": "automatic" },
+  "android": { "allowMixedContent": false }
+}
