@@ -1,0 +1,22 @@
+{
+  "name": "seller-hisaab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Seller Hisaab — A to Z Collection (we make) e-commerce profit/loss hisaab app. Design + rate ek baar, roz order/return entry, parcel QR scan. Capacitor se iOS (unsigned IPA) aur Android app banti hai.",
+  "scripts": {
+    "prepare:www": "mkdir -p www && cp index.html www/index.html",
+    "cap:sync": "npm run prepare:www && npx cap sync",
+    "ios:add": "npm run prepare:www && npx cap add ios && python3 scripts/patch-ios.py",
+    "ios:sync": "npm run prepare:www && npx cap sync ios",
+    "android:add": "npm run prepare:www && npx cap add android && python3 scripts/patch-android.py",
+    "android:sync": "npm run prepare:www && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
