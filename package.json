@@ -4,7 +4,7 @@
   "private": true,
   "description": "Seller Hisaab — A to Z Collection (we make) e-commerce profit/loss hisaab app. Design + rate ek baar, roz order/return entry, parcel QR scan. Capacitor se iOS (unsigned IPA) aur Android app banti hai.",
   "scripts": {
-    "prepare:www": "mkdir -p www && cp index.html www/index.html",
+    "prepare:www": "python3 scripts/assemble.py",
     "cap:sync": "npm run prepare:www && npx cap sync",
     "ios:add": "npm run prepare:www && npx cap add ios && python3 scripts/patch-ios.py",
     "ios:sync": "npm run prepare:www && npx cap sync ios",
