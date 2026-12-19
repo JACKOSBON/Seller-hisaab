@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1a">
+<title>Seller Hisaab — A to Z Collection</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0f1a;--card:#151b2d;--card2:#1b2338;--line:#273152;--txt:#f2f5ff;--mut:#9aa6c7;--acc:#22c55e;--warn:#f59e0b;--bad:#ef4444;--blue:#38bdf8}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1b5e 0,transparent 60%),radial-gradient(700px 400px at -10% 0,#06351f 0,transparent 55%),var(--bg);color:var(--txt);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,15,26,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand h1{font-size:20px;margin:0}.brand h1 span{background:linear-gradient(90deg,var(--acc),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:2px 0 0;color:var(--mut);font-size:12px}
+.badge{font-size:11px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mut);white-space:nowrap}
+main{padding:14px;max-width:760px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#14532d,#1e1b4b 75%);border:1px solid #2f4a3a;border-radius:20px;padding:18px;margin-bottom:12px}
+.hero.loss{background:linear-gradient(135deg,#4c0519,#1e1b4b 75%);border-color:#5b1a2e}
+.hero small{color:#bbf7d0;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.hero .big{font-size:36px;font-weight:800;margin:4px 0}
+.hero .sub{color:#c7d2fe;font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px}
+.card small{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+.card .v{font-size:21px;font-weight:750;margin-top:4px}
+.card .s{color:var(--mut);font-size:12px;margin-top:2px;line-height:1.5}
+.green{color:var(--acc)}.red{color:var(--bad)}.amber{color:var(--warn)}
+h2.sec{font-size:16px;margin:18px 2px 10px;display:flex;justify-content:space-between;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:12px;padding:11px 14px;background:var(--card2);color:var(--txt);border:1px solid var(--line);min-height:44px}
+button:active{transform:scale(.98)}
+.btn{background:linear-gradient(90deg,#16a34a,#059669);border:0;font-weight:700;color:#fff}
+.btnRet{background:linear-gradient(90deg,#dc2626,#9333ea);border:0;font-weight:700;color:#fff}
+.btnDanger{background:#3b1220;color:#fda4af;border-color:#5b1a2e}
+.smallBtn{padding:7px 10px;min-height:36px;font-size:13px;border-radius:10px}
+.bigBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.bigBtns button{padding:16px 8px;font-size:16px;border-radius:16px}
+.item{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.itemTop{display:flex;justify-content:space-between;gap:10px}
+.meta{color:var(--mut);font-size:12.5px;line-height:1.6;margin-top:3px}
+.lines{font-size:14.5px;line-height:1.75;margin-top:6px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#052e16;color:#86efac;white-space:nowrap}
+.pill.ret{background:#3b1220;color:#fda4af}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}
+.money{font-weight:800;font-size:17px;text-align:right;white-space:nowrap}
+input,select,textarea{width:100%;font:inherit;background:#0d1322;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px}
+input:disabled{opacity:.45}
+label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 6px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:8px 14px;min-height:38px;border-radius:999px;font-size:13.5px}
+.chip.on{background:var(--acc);color:#04150a;font-weight:800;border-color:var(--acc)}
+.empty{text-align:center;color:var(--mut);padding:30px 16px;border:1px dashed var(--line);border-radius:16px;line-height:1.7}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,18,32,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--mut);font-size:12px;padding:7px 2px;min-height:52px;border-radius:12px}
+nav button .ic{display:block;font-size:21px;margin-bottom:2px}
+nav button.on{color:#fff;background:#1c2745}
+.modalWrap{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:none;align-items:flex-end}
+.modalWrap.open{display:flex}
+.modal{background:#121830;width:100%;max-width:760px;margin:0 auto;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.modal h3{margin:0 0 4px;font-size:19px}
+.hint{color:var(--mut);font-size:13px;line-height:1.55}
+.live{background:#0d2b1a;border:1px solid #14532d;border-radius:12px;padding:12px;margin-top:14px;font-size:14.5px;line-height:1.75}
+.live.retLive{background:#2d0f16;border-color:#5b1a2e}
+.entryRow{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin-top:12px;background:#0f1626}
+.entryRow .del{float:right;min-height:32px;padding:4px 9px;font-size:12px}
+.stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
+.stepper button{font-size:20px;padding:8px;min-height:46px}
+.stepper input{text-align:center;font-size:18px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.codeChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.codeChip{font-size:11px;background:#052e16;color:#86efac;border:1px solid #166534;border-radius:999px;padding:5px 9px;min-height:28px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scanBtn{width:100%;margin-top:10px;background:linear-gradient(90deg,#0ea5e9,#7c3aed);border:0;font-weight:700;color:#fff}
+.scannerWrap{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:14px}
+.scannerWrap.open{display:flex}
+.scanner{background:#121830;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:20px;padding:16px;border:1px solid var(--line)}
+.scanner video{width:100%;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:cover}
+.scanMsg{border-radius:12px;padding:11px;margin-top:10px;font-size:14px;line-height:1.5;background:#0d2b1a;border:1px solid #14532d}
+.scanMsg.bad{background:#2d0f16;border-color:#5b1a2e}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:#052e16;color:#bbf7d0;border:1px solid #166534;padding:11px 16px;border-radius:999px;font-size:14px;display:none;max-width:92vw;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="brand">
+  <div><h1>Seller <span>Hisaab</span></h1><p>A to Z Collection · Profit / Loss</p></div>
+  <div class="badge" id="dateBadge"></div>
+</div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div class="modalWrap" id="modalWrap" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<div class="scannerWrap" id="scannerWrap"><div class="scanner">
+  <h3 style="margin:0 0 4px" id="scanTitle">📷 QR Scan karo</h3>
+  <div class="hint">Parcel ke QR par camera rakho. Har scan = 1 piece. Ek ke baad ek scan karte jao, phir "Ho gaya" dabao.</div>
+  <div style="height:10px"></div>
+  <video id="scanVideo" playsinline muted></video>
+  <div class="scanMsg" id="scanMsg">Camera khul raha hai…</div>
+  <div class="row"><button onclick="document.getElementById('qrPhoto').click()">📸 Photo se scan karo</button>
+  <button class="btn" onclick="closeScanner()">✅ Ho gaya (<span id="scanCount">0</span>)</button></div>
+  <label>Camera na chale toh QR ke paas likha code type karo</label>
+  <div class="f2"><input id="manualCode" placeholder="Code likho"><button onclick="manualScan()">Code add karo</button></div>
+  <div class="row"><button onclick="closeScanner()">Band karo</button></div>
+</div></div>
+<input type="file" id="qrPhoto" accept="image/*" capture="environment" style="display:none" onchange="scanFromPhoto(event)">
+<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)">
+
+<!--QR_DECODER-->
+<script>
+"use strict";
+const KEY="seller_hisaab_v2";
+let state=load();
+let tab="home", range="month", entryFilter="all", pendingSourceEntryId=null, currentEntryId=null;
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));
+    if(s&&Array.isArray(s.designs))return{designs:s.designs||[],entries:s.entries||[]}}catch(e){}
+  // Purani v1 app ke products ko design bana lo, taaki rate dobara na likhna pade
+  try{const old=JSON.parse(localStorage.getItem("seller_hisaab_v1"));
+    if(old&&Array.isArray(old.products)&&old.products.length)
+      return{designs:old.products.map(p=>({id:p.id,name:p.name+(p.size?" "+p.size:"")+(p.color?" "+p.color:""),
+        sellRate:p.price||0,costRate:p.cost||0,perPieceKharcha:0,returnCharge:0})),entries:[]}}catch(e){}
+  return{designs:[],entries:[]};
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function num(v){const n=parseFloat(v);return isNaN(n)?0:n}
+function inr(n){return (n<0?"-₹":"₹")+Math.abs(Math.round(n)).toLocaleString("en-IN")}
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(iso){if(!iso)return"—";return new Date(iso+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",weekday:"short"})}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2800)}
+function designById(id){return state.designs.find(d=>d.id===id)}
+function profitPerPiece(d){return num(d.sellRate)-num(d.costRate)-num(d.perPieceKharcha)}
+
+/* ---------- Hisaab formula (Tauseef ke hisaab se) ----------
+   Order gaya  : + qty × profit/piece
+   Return aaya : sirf − qty × return charge (profit wapas minus NAHI hota)
+   Courier return me charge ₹0, customer return me charge lagta hai. */
+function entryTotal(e){
+  return e.rows.reduce((s,r)=>{
+    return s+(e.type==="order"
+      ? num(r.qty)*num(r.profitPerPiece)
+      : -num(r.qty)*num(r.chargePerPiece));
+  },0);
+}
+function inRange(date,r){
+  const t=todayISO();
+  if(r==="all")return true;
+  if(r==="today")return date===t;
+  if(r==="month")return (date||"").slice(0,7)===t.slice(0,7);
+  if(r==="last30"){const d=new Date();d.setDate(d.getDate()-29);
+    const from=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    return date>=from&&date<=t}
+  return true;
+}
+function stats(r){
+  const es=state.entries.filter(e=>inRange(e.date,r));
+  let gaye=0,orderProfit=0,retCust=0,retCourier=0,chargeLoss=0;
+  const byDesign={};
+  es.forEach(e=>e.rows.forEach(row=>{
+    const q=num(row.qty),pp=num(row.profitPerPiece);
+    const k=row.designId||row.designName;
+    byDesign[k]=byDesign[k]||{name:row.designName,gaye:0,ret:0,net:0};
+    if(e.type==="order"){gaye+=q;orderProfit+=q*pp;byDesign[k].gaye+=q;byDesign[k].net+=q*pp}
+    else{
+      if(row.returnType==="courier")retCourier+=q;else retCust+=q;
+      chargeLoss+=q*num(row.chargePerPiece);
+      byDesign[k].ret+=q;byDesign[k].net-=q*num(row.chargePerPiece);
+    }
+  }));
+  const retTotal=retCust+retCourier;
+  return{gaye,orderProfit,retCust,retCourier,retTotal,chargeLoss,
+    netPieces:gaye-retTotal,netProfit:orderProfit-chargeLoss,
+    returnRate:gaye?Math.round(retTotal/gaye*100):0,
+    byDesign:Object.values(byDesign).sort((a,b)=>b.net-a.net)};
+}
+
+/* Order ke against kitne return ho chuke (Return button se jude hue) */
+function returnedQtyFor(entryId,designId){
+  return state.entries.filter(e=>e.type==="return"&&e.sourceEntryId===entryId)
+    .reduce((sum,e)=>sum+e.rows.filter(r=>!designId||r.designId===designId)
+      .reduce((a,r)=>a+num(r.qty),0),0);
+}
+function deliverySummary(){
+  let pending=0,delivered=0;
+  state.entries.filter(e=>e.type==="order").forEach(e=>{
+    const pieces=e.rows.reduce((a,r)=>a+num(r.qty),0);
+    const left=Math.max(pieces-returnedQtyFor(e.id),0);
+    if(e.status==="delivered")delivered+=left;else pending+=left;
+  });
+  return{pending,delivered};
+}
+function markDelivered(id){
+  const e=state.entries.find(x=>x.id===id);if(!e)return;
+  e.status="delivered";e.deliveredAt=todayISO();e.updatedAt=Date.now();
+  save();closeModal();render();toast("✅ Delivered mark ho gaya");
+}
+function undoDelivered(id){
+  const e=state.entries.find(x=>x.id===id);if(!e)return;
+  e.status="gaya";delete e.deliveredAt;e.updatedAt=Date.now();
+  save();render();toast("Delivered hata diya — order phir pending hai");
+}
+function openReturnFromOrder(id){
+  const e=state.entries.find(x=>x.id===id);if(!e)return;
+  openEntryForm("return","",null,e);
+}
+
+/* ---------- Views ---------- */
+const TABS=[["home","💰","Hisaab"],["entries","📒","Entries"],["designs","👕","Designs"]];
+const RANGES=[["today","Aaj"],["month","Is mahine"],["last30","30 din"],["all","Sab time"]];
+function render(){
+  document.getElementById("dateBadge").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
+  document.getElementById("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("");
+  document.getElementById("app").innerHTML=tab==="home"?viewHome():tab==="entries"?viewEntries():viewDesigns();
+  window.scrollTo(0,0);
+}
+function go(t){tab=t;render()}
+
+function viewHome(){
+  if(!state.designs.length)return `
+    <div class="empty" style="margin-top:20px"><b style="font-size:17px;color:var(--txt)">Pehle apne design add karo 👕</b><br>
+    Design ka naam aur rate <b>ek baar</b> daal do —<br>phir roz bas select karke kitne gaye, kitne return aaye, ye likhna hai.<br><br>
+    <button class="btn" onclick="openDesignForm()">➕ Pehla design add karo</button><br><br>
+    <button onclick="loadSample()">Sample se try karo</button></div>`;
+  const s=stats(range), today=stats("today"), del=deliverySummary();
+  const rangeLabel=RANGES.find(r=>r[0]===range)[1];
+  const recent=[...state.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.createdAt-a.createdAt).slice(0,5);
+  return `
+  <div class="bigBtns">
+    <button class="btn" onclick="openEntryForm('order')">📦 Order gaya</button>
+    <button class="btnRet" onclick="openEntryForm('return')">↩️ Return aaya</button>
+  </div>
+  <div class="chips">${RANGES.map(r=>`<button class="chip ${range===r[0]?"on":""}" onclick="range='${r[0]}';render()">${r[1]}</button>`).join("")}</div>
+  <div class="hero ${s.netProfit<0?"loss":""}"><small>${rangeLabel} ka net ${s.netProfit>=0?"profit":"loss"}</small>
+    <div class="big">${inr(s.netProfit)}</div>
+    <div class="sub">Order se profit ${inr(s.orderProfit)} · Return charge loss ${inr(-s.chargeLoss)}<br>
+    Aaj ka net: <b>${inr(today.netProfit)}</b> (${today.gaye} gaye, ${today.retTotal} return)<br>Delivered pending: <b>${del.pending} pc</b> · Delivered ho gaye: <b>${del.delivered} pc</b></div></div>
+  <div class="grid">
+    <div class="card"><small>Kitne gaye</small><div class="v">${s.gaye} pc</div><div class="s">Order profit ${inr(s.orderProfit)}</div></div>
+    <div class="card"><small>Kitne return</small><div class="v amber">${s.retTotal} pc</div><div class="s">Customer ${s.retCust} · Courier ${s.retCourier}<br>Return rate ${s.returnRate}%</div></div>
+    <div class="card"><small>Net bike</small><div class="v">${s.netPieces} pc</div><div class="s">Gaye − return</div></div>
+    <div class="card"><small>Return charge loss</small><div class="v ${s.chargeLoss?"red":"green"}">${inr(-s.chargeLoss)}</div><div class="s">Sirf customer return par lagta hai</div></div>
+  </div>
+  <h2 class="sec">Design wise hisaab</h2>
+  <div class="card">${s.byDesign.length?`<table><tr><th>Design</th><th>Gaye</th><th>Return</th><th>Profit/Loss</th></tr>
+    ${s.byDesign.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.gaye}</td><td>${d.ret}</td><td class="${d.net>=0?"green":"red"}"><b>${inr(d.net)}</b></td></tr>`).join("")}</table>`
+    :`<div class="meta">Is time me koi entry nahi hai. Upar se order add karo.</div>`}</div>
+  <h2 class="sec">Recent entries <button class="smallBtn" onclick="go('entries')">Sab dekho →</button></h2>
+  ${recent.length?recent.map(entryCard).join(""):`<div class="empty">Abhi koi entry nahi hai.</div>`}
+  <div class="row"><button onclick="shareSummary()">📲 WhatsApp par hisaab bhejo</button></div>`;
+}
+
+function entryCard(e){
+  const total=entryTotal(e), isOrder=e.type==="order";
+  const pieces=e.rows.reduce((sum,r)=>sum+num(r.qty),0);
+  const retQty=isOrder?returnedQtyFor(e.id):0;
+  const allReturned=isOrder&&pieces>0&&retQty>=pieces;
+  const badge=!isOrder?`<span class="pill ret">↩️ Return aaya</span>`
+    :allReturned?`<span class="pill ret">↩️ Sab return ho gaya</span>`
+    :e.status==="delivered"?`<span class="pill">✅ Delivered</span>`
+    :`<span class="pill">📦 Gaya — delivered pending</span>`;
+  return `<div class="item">
+    <div class="itemTop"><div>${badge}
+      <div class="meta">${fmtDate(e.date)} · ${pieces} pieces${isOrder&&retQty&&!allReturned?" · "+retQty+" return ho gaya":""}${e.status==="delivered"&&e.deliveredAt?" · Delivered "+fmtDate(e.deliveredAt):""}</div></div>
+      <div class="money ${total>=0?"green":"red"}">${total>=0?"+":""}${inr(total)}</div></div>
+    <div class="lines">${e.rows.map(r=>`${esc(r.designName)} × <b>${r.qty}</b>${!isOrder?` <span class="meta">(${r.returnType==="courier"?"Courier return · free":"Customer return · charge "+inr(r.chargePerPiece)+"/pc"})</span>`:""}${r.codes&&r.codes.length?` <span class="meta">· 📷 ${r.codes.length} QR save</span>`:""}`).join("<br>")}</div>
+    ${isOrder&&!allReturned?`<div class="row">
+      ${e.status==="delivered"
+        ?`<button class="smallBtn" onclick="undoDelivered('${e.id}')">↩ Delivered undo</button>`
+        :`<button class="smallBtn btn" onclick="markDelivered('${e.id}')">✅ Delivered</button>`}
+      <button class="smallBtn btnRet" onclick="openReturnFromOrder('${e.id}')">↩️ Return aaya</button></div>`:""}
+    <div class="row"><button class="smallBtn" onclick="openEntryForm('${e.type}','${e.id}')">✏️ Edit</button>
+    <button class="smallBtn btnDanger" onclick="delEntry('${e.id}')">Delete</button></div></div>`;
+}
+
+function viewEntries(){
+  let list=[...state.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.createdAt-a.createdAt);
+  if(entryFilter!=="all")list=list.filter(e=>e.type===entryFilter);
+  return `<h2 class="sec" style="margin-top:2px">Saari Entries</h2>
+  <div class="bigBtns"><button class="btn" onclick="openEntryForm('order')">📦 Order gaya</button>
+  <button class="btnRet" onclick="openEntryForm('return')">↩️ Return aaya</button></div>
+  <div class="chips">${[["all","Sab"],["order","📦 Order"],["return","↩️ Return"]].map(f=>`<button class="chip ${entryFilter===f[0]?"on":""}" onclick="entryFilter='${f[0]}';render()">${f[1]}</button>`).join("")}</div>
+  ${list.length?list.map(entryCard).join(""):`<div class="empty">Koi entry nahi hai.</div>`}`;
+}
+
+function viewDesigns(){
+  return `<h2 class="sec" style="margin-top:2px">Mere Designs <button class="btn smallBtn" onclick="openDesignForm()">➕ Design Add</button></h2>
+  <div class="hint" style="margin-bottom:12px">Design aur rate <b>ek baar</b> daal do. Phir order/return me bas design select karna hai — rate dobara nahi likhna padega.</div>
+  ${state.designs.length?state.designs.map(d=>{const pp=profitPerPiece(d);return `<div class="item">
+    <div class="itemTop"><div><b style="font-size:16px">${esc(d.name)}</b>
+      <div class="meta">Selling rate ${inr(d.sellRate)} · Cost ${inr(d.costRate)}${num(d.perPieceKharcha)?" · Kharcha "+inr(d.perPieceKharcha)+"/pc":""}<br>
+      Customer return charge: ${num(d.returnCharge)?inr(d.returnCharge)+"/pc":"—"}</div></div>
+      <div><div class="money ${pp>=0?"green":"red"}">${inr(pp)}</div><div class="meta" style="text-align:right">profit / piece</div></div></div>
+    <div class="row"><button class="smallBtn btn" onclick="openEntryForm('order','','${d.id}')">📦 Order gaya</button>
+    <button class="smallBtn btnRet" onclick="openEntryForm('return','','${d.id}')">↩️ Return</button>
+    <button class="smallBtn" onclick="openDesignForm('${d.id}')">✏️ Rate badlo</button></div></div>`}).join("")
+  :`<div class="empty">Abhi koi design nahi hai.<br><br><button class="btn" onclick="openDesignForm()">➕ Pehla design add karo</button></div>`}
+  <h2 class="sec">Data / Backup</h2>
+  <div class="card"><div class="meta">Data isi phone me save hota hai, offline chalta hai. Hafte me ek baar backup le lena.</div>
+    <div class="row"><button onclick="exportBackup()">⬇️ Backup download</button>
+    <button onclick="document.getElementById('importFile').click()">⬆️ Backup wapas lao</button></div>
+    <div class="row"><button onclick="loadSample()">Sample data</button>
+    <button class="btnDanger" onclick="clearAll()">🗑️ Saara data delete</button></div></div>`;
+}
+
+/* ---------- Forms ---------- */
+function openModal(html){document.getElementById("modal").innerHTML=html;document.getElementById("modalWrap").classList.add("open")}
+function closeModal(){document.getElementById("modalWrap").classList.remove("open")}
+function fv(id){const el=document.getElementById(id);return el?el.value.trim():""}
+
+/* Design — ek baar add, baar-baar select */
+function openDesignForm(id){
+  const d=id?designById(id):null;const v=d||{};
+  openModal(`<h3>${d?"Design / Rate badlo":"➕ Design Add karo"}</h3>
+  <div class="hint">Ye rate ek baar daal do. Phir har order/return me design select karte hi profit khud calculate hoga.${d?" Rate badalne se purani entries ka hisaab nahi badlega — naya rate aage ki entries par lagega.":""}</div>
+  <label>Design ka naam *</label><input id="dName" value="${esc(v.name||"")}" placeholder="Cargo Pant / Oversized T-Shirt">
+  <div class="f2"><div><label>Selling rate ₹ / piece *</label><input id="dSell" type="number" inputmode="decimal" value="${v.sellRate||""}" placeholder="549" oninput="designLive()"></div>
+  <div><label>Meri cost ₹ / piece</label><input id="dCost" type="number" inputmode="decimal" value="${v.costRate||""}" placeholder="240" oninput="designLive()"></div></div>
+  <label>Per piece kharcha ₹ (platform fees + shipping + packaging mila ke)</label>
+  <input id="dKharcha" type="number" inputmode="decimal" value="${v.perPieceKharcha||""}" placeholder="0 — nahi pata toh khaali chhodo" oninput="designLive()">
+  <label>Customer return charge ₹ / piece (default)</label>
+  <input id="dRetCharge" type="number" inputmode="decimal" value="${v.returnCharge||""}" placeholder="80 — return ke time khud aa jayega">
+  <div class="live" id="designLive"></div>
+  <div class="row"><button class="btn" onclick="saveDesign('${d?d.id:""}')">💾 Save karo</button><button onclick="closeModal()">Cancel</button></div>
+  ${d?`<div class="row"><button class="btnDanger" onclick="delDesign('${d.id}')">🗑️ Ye design delete karo</button></div>`:""}`);
+  designLive();
+}
+function designLive(){
+  const pp=num(fv("dSell"))-num(fv("dCost"))-num(fv("dKharcha"));
+  document.getElementById("designLive").innerHTML=
+    `Ek piece bikne par profit: <b class="${pp>=0?"green":"red"}" style="font-size:19px">${inr(pp)}</b>`+
+    (num(fv("dSell"))?`<br><span class="meta">10 pieces gaye toh ${inr(pp*10)} profit</span>`:"");
+}
+function saveDesign(id){
+  const name=fv("dName");if(!name){toast("Design ka naam likho");return}
+  if(num(fv("dSell"))<=0){toast("Selling rate likho");return}
+  if(state.designs.some(d=>d.id!==id&&d.name.toLowerCase()===name.toLowerCase())){
+    toast("⚠️ Is naam ka design pehle se hai");return}
+  const data={name,sellRate:num(fv("dSell")),costRate:num(fv("dCost")),
+    perPieceKharcha:num(fv("dKharcha")),returnCharge:num(fv("dRetCharge")),updatedAt:Date.now()};
+  if(id){Object.assign(designById(id),data);toast("Design update ho gaya ✅")}
+  else{state.designs.push({id:uid(),createdAt:Date.now(),...data});toast("Design add ho gaya 👕 Ab order me select karo")}
+  save();closeModal();tab="designs";render();
+}
+function delDesign(id){
+  if(!confirm("Design delete karna hai? Purani entries ka hisaab waisa hi rahega."))return;
+  state.designs=state.designs.filter(d=>d.id!==id);save();closeModal();render();toast("Design delete ho gaya");
+}
+
+/* Order / Return entry — design select + kitne */
+function rowHtml(type,row){
+  row=row||{};
+  const selId=row.designId||(state.designs[0]&&state.designs[0].id)||"";
+  const d=designById(selId);
+  const retType=row.returnType||"customer";
+  const charge=row.chargePerPiece!=null?row.chargePerPiece:(retType==="courier"?0:(d?num(d.returnCharge):0));
+  const codes=Array.isArray(row.codes)?row.codes:[];
+  return `<div class="entryRow" data-codes="${esc(JSON.stringify(codes))}">
+    <button class="del btnDanger" onclick="this.closest('.entryRow').remove();entryLive('${type}')">✕</button>
+    <label style="margin-top:0">Design select karo</label>
+    <select class="rDesign" onchange="rowChanged(this,'${type}')">${state.designs.map(x=>`<option value="${x.id}" ${x.id===selId?"selected":""}>${esc(x.name)} — profit ${inr(profitPerPiece(x))}/pc</option>`).join("")}</select>
+    <label>${type==="order"?"Kitne gaye? (pieces)":"Kitne return aaye? (pieces)"}</label>
+    <div class="stepper"><button onclick="stepQty(this,-1,'${type}')">−</button>
+      <input class="rQty" type="number" inputmode="numeric" value="${row.qty||1}" oninput="entryLive('${type}')">
+      <button onclick="stepQty(this,1,'${type}')">+</button></div>
+    <button class="scanBtn" onclick="scanForRow(this,'${type}')">📷 QR scan karo (har scan = 1 piece)</button>
+    <div class="codeChips">${codes.map((c,i)=>`<button class="codeChip" title="${esc(c)}" onclick="removeCode(this,'${type}',${i})">📷 ${esc(c.length>26?c.slice(0,26)+"…":c)} ✕</button>`).join("")}</div>
+    ${type==="return"?`
+    <label>Return type</label>
+    <select class="rType" onchange="rowChanged(this,'${type}')">
+      <option value="customer" ${retType==="customer"?"selected":""}>👤 Customer return — charge lagega</option>
+      <option value="courier" ${retType==="courier"?"selected":""}>🚚 Courier return — FREE (charge nahi)</option>
+    </select>
+    <label>Return charge ₹ / piece</label>
+    <input class="rCharge" type="number" inputmode="decimal" value="${charge}" ${retType==="courier"?"disabled":""} oninput="entryLive('${type}')">`:""}
+  </div>`;
+}
+function openEntryForm(type,id,presetDesignId,sourceEntry){
+  if(!state.designs.length){toast("Pehle ek design add karo");openDesignForm();return}
+  const e=id?state.entries.find(x=>x.id===id):null;
+  currentEntryId=e?e.id:null;
+  pendingSourceEntryId=(!e&&type==="return"&&sourceEntry)?sourceEntry.id:null;
+  const rows=e?e.rows:sourceEntry
+    ?sourceEntry.rows.map(r=>({designId:r.designId,qty:Math.max(num(r.qty)-returnedQtyFor(sourceEntry.id,r.designId),0)||1}))
+    :[{designId:presetDesignId||undefined,qty:1}];
+  openModal(`<h3>${type==="order"?"📦 Order gaya":"↩️ Return aaya"}${e?" — Edit":""}</h3>
+  <div class="hint">${type==="order"
+    ?"Design select karo, phir niche <b>QR scan</b> karke parcel scan karte jao — quantity khud badhegi aur QR code save ho jayega. Ya kitne gaye haath se likh do."
+    :(sourceEntry?"Ye return usi order se jud jayega. Jitne pieces return aaye utni quantity rakho, baaki design ki row ✕ se hata do. ":"")+"Design select karo, kitne return aaye aur return type batao. <b>Customer return</b> par charge lagega, <b>courier return free</b> hai."}</div>
+  <label>Date</label><input id="eDate" type="date" value="${e?e.date:todayISO()}">
+  ${type==="return"&&!e?`<button class="scanBtn" style="font-size:16px;padding:15px" onclick="scanForReturn()">📷 QR scan karke return karo — design khud aa jayega</button>`:""}
+  <div id="rows">${rows.map(r=>rowHtml(type,r)).join("")}</div>
+  <div class="row"><button onclick="addRow('${type}')">➕ Ek aur design add karo</button></div>
+  <div class="live ${type==="return"?"retLive":""}" id="entryLive"></div>
+  <div class="row"><button class="${type==="order"?"btn":"btnRet"}" onclick="saveEntry('${type}','${e?e.id:""}')">💾 Save karo</button>
+  <button onclick="closeModal()">Cancel</button></div>
+  ${e&&type==="order"?`<div class="row">
+    ${e.status==="delivered"
+      ?`<button class="btn" disabled style="opacity:.6">✅ Delivered ho gaya</button>`
+      :`<button class="btn" onclick="markDelivered('${e.id}')">✅ Delivered</button>`}
+    <button class="btnRet" onclick="openReturnFromOrder('${e.id}')">↩️ Return aaya</button></div>
+    <div class="hint" style="margin-top:8px">Delivered / Return button dabane se pehle upar ke changes Save kar lena.</div>`:""}`);
+  entryLive(type);
+}
+function addRow(type){
+  document.getElementById("rows").insertAdjacentHTML("beforeend",rowHtml(type,{}));
+  entryLive(type);
+}
+function stepQty(btn,delta,type){
+  const input=btn.parentElement.querySelector(".rQty");
+  input.value=Math.max(0,(parseInt(input.value)||0)+delta);
+  entryLive(type);
+}
+function rowChanged(el,type){
+  if(el.classList&&el.classList.contains("rDesign")){
+    const rowEl=el.closest(".entryRow");
+    if(rowCodes(rowEl).length){setRowCodes(rowEl,[],type);toast("Design badla — purane QR code hata diye, phir scan karo")}
+  }
+  // Design ya return-type badla toh charge default se khud bhar do
+  if(type==="return"){
+    const row=el.closest(".entryRow");
+    const d=designById(row.querySelector(".rDesign").value);
+    const retType=row.querySelector(".rType").value;
+    const chargeEl=row.querySelector(".rCharge");
+    if(retType==="courier"){chargeEl.value=0;chargeEl.disabled=true}
+    else{chargeEl.disabled=false;chargeEl.value=d?num(d.returnCharge):0}
+  }
+  entryLive(type);
+}
+function collectRows(type){
+  return [...document.querySelectorAll("#rows .entryRow")].map(rowEl=>{
+    const d=designById(rowEl.querySelector(".rDesign").value);
+    if(!d)return null;
+    const retType=type==="return"?rowEl.querySelector(".rType").value:undefined;
+    return{designId:d.id,designName:d.name,qty:num(rowEl.querySelector(".rQty").value),
+      profitPerPiece:profitPerPiece(d),sellRate:num(d.sellRate),costRate:num(d.costRate),
+      returnType:retType,
+      chargePerPiece:type==="return"?(retType==="courier"?0:num(rowEl.querySelector(".rCharge").value)):0,
+      codes:rowCodes(rowEl)};
+  }).filter(r=>r&&r.qty>0);
+}
+function entryLive(type){
+  const el=document.getElementById("entryLive");if(!el)return;
+  const rows=collectRows(type);
+  const pieces=rows.reduce((s,r)=>s+r.qty,0);
+  if(type==="order"){
+    const profit=rows.reduce((s,r)=>s+r.qty*r.profitPerPiece,0);
+    el.innerHTML=`Kul <b>${pieces} pieces</b> gaye<br>Profit: <b class="${profit>=0?"green":"red"}" style="font-size:19px">${profit>=0?"+":""}${inr(profit)}</b>`;
+  }else{
+    const charge=rows.reduce((s,r)=>s+r.qty*r.chargePerPiece,0);
+    el.innerHTML=`Kul <b>${pieces} pieces</b> return<br>
+      Return charge loss: <b class="red" style="font-size:19px">${inr(-charge)}</b>
+      <br><span class="meta">Return par sirf charge minus hoga. Courier return free hai, uspar loss ₹0.</span>`;
+  }
+}
+function saveEntry(type,id){
+  const rows=collectRows(type);
+  if(!rows.length){toast("Design select karke quantity likho");return}
+  if(type==="return"&&pendingSourceEntryId&&!id){
+    const src=state.entries.find(e=>e.id===pendingSourceEntryId);
+    if(src){
+      for(const r of rows){
+        const ordered=src.rows.filter(x=>x.designId===r.designId).reduce((a,x)=>a+num(x.qty),0);
+        const already=returnedQtyFor(src.id,r.designId);
+        if(r.qty>ordered-already){
+          toast("⚠️ "+r.designName+" ke sirf "+Math.max(ordered-already,0)+" pieces return ho sakte hain");return}
+      }
+    }
+  }
+  const allCodes=rows.flatMap(r=>r.codes||[]);
+  if(new Set(allCodes).size!==allCodes.length){toast("⚠️ Ek QR code do baar aa gaya hai");return}
+  for(const code of allCodes){
+    if(type==="order"&&findCodeInOrders(code,id)){toast("⚠️ Ye parcel pehle se add hai: "+code.slice(0,30));return}
+    if(type==="return"&&codeAlreadyReturned(code,id)){toast("⚠️ Is QR ka return pehle se ho chuka hai");return}
+  }
+  const data={type,date:fv("eDate")||todayISO(),rows,updatedAt:Date.now()};
+  if(type==="return"&&pendingSourceEntryId&&!id)data.sourceEntryId=pendingSourceEntryId;
+  if(id){Object.assign(state.entries.find(e=>e.id===id),data);toast("Entry update ho gayi ✅")}
+  else{state.entries.push({id:uid(),createdAt:Date.now(),...data});
+    toast(type==="order"?"Order save ho gaya 📦 Profit jud gaya":"Return save ho gaya ↩️ Loss minus ho gaya")}
+  pendingSourceEntryId=null;
+  save();closeModal();render();
+}
+function delEntry(id){
+  if(!confirm("Ye entry delete karni hai? Hisaab khud theek ho jayega."))return;
+  state.entries=state.entries.filter(e=>e.id!==id);save();render();toast("Entry delete ho gayi");
+}
+
+
+/* ---------- QR Scan ----------
+   Order me scan = code save + quantity scan-count ke barabar.
+   Return me scan = code match karke design khud return me aa jata hai. */
+function rowCodes(rowEl){try{return JSON.parse(rowEl.dataset.codes||"[]")}catch(e){return[]}}
+function setRowCodes(rowEl,codes,type){
+  rowEl.dataset.codes=JSON.stringify(codes);
+  const box=rowEl.querySelector(".codeChips");
+  if(box)box.innerHTML=codes.map((c,i)=>`<button class="codeChip" title="${esc(c)}" onclick="removeCode(this,'${type}',${i})">📷 ${esc(c.length>26?c.slice(0,26)+"…":c)} ✕</button>`).join("");
+  if(codes.length)rowEl.querySelector(".rQty").value=codes.length;
+  entryLive(type);
+}
+function removeCode(btn,type,index){
+  const rowEl=btn.closest(".entryRow");const codes=rowCodes(rowEl);
+  codes.splice(index,1);setRowCodes(rowEl,codes,type);
+  if(!codes.length)rowEl.querySelector(".rQty").value=1;
+  entryLive(type);
+}
+function findCodeInOrders(code,excludeEntryId){
+  for(const e of state.entries){
+    if(e.type!=="order"||e.id===excludeEntryId)continue;
+    for(const r of e.rows)if((r.codes||[]).includes(code))return{entry:e,row:r};
+  }
+  return null;
+}
+function codeAlreadyReturned(code,excludeEntryId){
+  return state.entries.some(e=>e.type==="return"&&e.id!==excludeEntryId&&
+    e.rows.some(r=>(r.codes||[]).includes(code)));
+}
+function codeInCurrentForm(code){
+  return [...document.querySelectorAll("#rows .entryRow")].some(el=>rowCodes(el).includes(code));
+}
+function scanForRow(btn,type){
+  const rowEl=btn.closest(".entryRow");
+  const design=designById(rowEl.querySelector(".rDesign").value);
+  openScanner((type==="order"?"📦 ":"↩️ ")+(design?design.name:"")+" — QR scan karo",code=>{
+    if(codeInCurrentForm(code))return{ok:false,msg:"⚠️ Ye QR is entry me pehle se scan ho chuka hai"};
+    if(type==="order"){
+      const found=findCodeInOrders(code,currentEntryId);
+      if(found)return{ok:false,msg:"⚠️ Ye parcel pehle se add hai ("+found.row.designName+", "+fmtDate(found.entry.date)+")"};
+    }else{
+      if(codeAlreadyReturned(code,currentEntryId))return{ok:false,msg:"⚠️ Is QR ka return pehle se ho chuka hai"};
+      const found=findCodeInOrders(code);
+      if(found&&design&&found.row.designId!==design.id)
+        return{ok:false,msg:"⚠️ Ye QR "+found.row.designName+" ka hai. Upar wale bade QR button se scan karo, design khud aa jayega"};
+    }
+    const codes=rowCodes(rowEl);codes.push(code);setRowCodes(rowEl,codes,type);
+    return{ok:true,msg:"✅ Scan ho gaya — "+(design?design.name:"")+" kul "+codes.length+" piece"};
+  });
+}
+function scanForReturn(){
+  openScanner("↩️ Return — parcel ka QR scan karo",code=>{
+    if(codeInCurrentForm(code))return{ok:false,msg:"⚠️ Ye QR is return me pehle se scan ho chuka hai"};
+    if(codeAlreadyReturned(code))return{ok:false,msg:"⚠️ Is QR ka return pehle se ho chuka hai"};
+    const found=findCodeInOrders(code);
+    if(!found)return{ok:false,msg:"❌ Ye QR kisi order me nahi mila. Order add karte time scan kiya tha? Nahi toh band karke design select karke manually return karo"};
+    // Return ko usi order se jodo (alag-alag order mix hon toh link hata do)
+    if(pendingSourceEntryId&&pendingSourceEntryId!==found.entry.id)pendingSourceEntryId=null;
+    else pendingSourceEntryId=found.entry.id;
+    let rowEl=[...document.querySelectorAll("#rows .entryRow")]
+      .find(el=>el.querySelector(".rDesign").value===found.row.designId);
+    if(!rowEl){
+      document.getElementById("rows").insertAdjacentHTML("beforeend",
+        rowHtml("return",{designId:found.row.designId,qty:0}));
+      rowEl=document.querySelector("#rows .entryRow:last-child");
+    }
+    const codes=rowCodes(rowEl);codes.push(code);setRowCodes(rowEl,codes,"return");
+    return{ok:true,msg:"✅ Match ho gaya — "+found.row.designName+" return me jud gaya (kul "+codes.length+" piece). Customer/courier type band karke select kar lena"};
+  });
+}
+
+let scanCb=null,scanStream=null,scanTimer=null,scanCount=0,lastScanCode="",lastScanAt=0,barcodeDetector=null;
+function openScanner(title,cb){
+  scanCb=cb;scanCount=0;lastScanCode="";
+  document.getElementById("scanTitle").textContent=title;
+  document.getElementById("scanCount").textContent="0";
+  document.getElementById("manualCode").value="";
+  scannerMsg("Camera khul raha hai… QR par camera rakho",true);
+  document.getElementById("scannerWrap").classList.add("open");
+  startCamera();
+}
+function scannerMsg(msg,ok){
+  const el=document.getElementById("scanMsg");
+  el.textContent=msg;el.className="scanMsg"+(ok?"":" bad");
+}
+function handleScannedCode(raw){
+  const code=String(raw||"").trim();if(!code||!scanCb)return;
+  const now=Date.now();
+  if(code===lastScanCode&&now-lastScanAt<2500)return; // ek hi QR baar-baar na gine
+  lastScanCode=code;lastScanAt=now;
+  const res=scanCb(code)||{};
+  if(res.ok){scanCount++;document.getElementById("scanCount").textContent=scanCount;
+    if(navigator.vibrate)navigator.vibrate(80);}
+  scannerMsg(res.msg||(res.ok?"✅ Scan ho gaya":"⚠️ Nahi hua"),!!res.ok);
+}
+function manualScan(){
+  const v=document.getElementById("manualCode").value.trim();
+  if(!v){scannerMsg("Pehle code likho",false);return}
+  document.getElementById("manualCode").value="";lastScanCode="";
+  handleScannedCode(v);
+}
+async function startCamera(){
+  const video=document.getElementById("scanVideo");
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("no camera api");
+    scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+    video.srcObject=scanStream;await video.play();
+    scannerMsg("Camera chalu hai — parcel ka QR dikhao 📷",true);
+    if("BarcodeDetector" in window&&!barcodeDetector){
+      try{barcodeDetector=new BarcodeDetector({formats:["qr_code","code_128","code_39","ean_13"]})}catch(e){barcodeDetector=null}
+    }
+    const canvas=document.createElement("canvas");
+    scanTimer=setInterval(async()=>{
+      if(!scanStream||video.readyState<2)return;
+      try{
+        if(barcodeDetector){
+          const found=await barcodeDetector.detect(video);
+          if(found&&found.length){handleScannedCode(found[0].rawValue);return}
+        }
+        if(window.jsQR){
+          const w=Math.min(video.videoWidth,800),h=Math.round(video.videoHeight*w/video.videoWidth);
+          if(!w||!h)return;
+          canvas.width=w;canvas.height=h;
+          const ctx=canvas.getContext("2d",{willReadFrequently:true});
+          ctx.drawImage(video,0,0,w,h);
+          const img=ctx.getImageData(0,0,w,h);
+          const qr=window.jsQR(img.data,w,h,{inversionAttempts:"dontInvert"});
+          if(qr&&qr.data)handleScannedCode(qr.data);
+        }
+      }catch(e){}
+    },300);
+  }catch(e){
+    scannerMsg("Camera yahan nahi khul paya (browser permission / file se khula hai). Niche 📸 Photo se scan karo dabao — camera se photo lete hi QR padh lega.",false);
+  }
+}
+function closeScanner(){
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null}
+  if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+  const video=document.getElementById("scanVideo");if(video)video.srcObject=null;
+  document.getElementById("scannerWrap").classList.remove("open");
+  scanCb=null;
+}
+function scanFromPhoto(ev){
+  const file=ev.target.files[0];ev.target.value="";if(!file)return;
+  scannerMsg("Photo me QR dhoondh raha hoon…",true);
+  const img=new Image();
+  img.onload=async()=>{
+    try{
+      if(barcodeDetector||"BarcodeDetector" in window){
+        try{
+          if(!barcodeDetector)barcodeDetector=new BarcodeDetector({formats:["qr_code","code_128","code_39","ean_13"]});
+          const found=await barcodeDetector.detect(img);
+          if(found&&found.length){lastScanCode="";handleScannedCode(found[0].rawValue);return}
+        }catch(e){}
+      }
+      const scale=Math.min(1,1600/Math.max(img.width,img.height));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+      const ctx=canvas.getContext("2d",{willReadFrequently:true});
+      ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      const data=ctx.getImageData(0,0,canvas.width,canvas.height);
+      const qr=window.jsQR?window.jsQR(data.data,canvas.width,canvas.height):null;
+      if(qr&&qr.data){lastScanCode="";handleScannedCode(qr.data)}
+      else scannerMsg("❌ Photo me QR nahi mila. QR ko bada aur saaf karke, roshni me phir photo lo",false);
+    }catch(e){scannerMsg("❌ Photo padh nahi paya, phir try karo",false)}
+    URL.revokeObjectURL(img.src);
+  };
+  img.onerror=()=>scannerMsg("❌ Photo khul nahi payi",false);
+  img.src=URL.createObjectURL(file);
+}
+
+/* ---------- Share / Backup / Sample ---------- */
+function shareSummary(){
+  const s=stats(range),label=RANGES.find(r=>r[0]===range)[1];
+  const text=`*A to Z Collection — ${label} ka Hisaab*\nGaye: ${s.gaye} pc · Return: ${s.retTotal} pc (Customer ${s.retCust}, Courier ${s.retCourier})\nNet bike: ${s.netPieces} pc\nOrder profit: ${inr(s.orderProfit)}\nReturn charge loss: ${inr(-s.chargeLoss)}\n*Net ${s.netProfit>=0?"Profit":"Loss"}: ${inr(s.netProfit)}*`;
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function exportBackup(){download("seller-hisaab-backup-"+todayISO()+".json",JSON.stringify(state,null,2),"application/json");toast("Backup download ho gaya ⬇️")}
+function importBackup(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const s=JSON.parse(r.result);if(!Array.isArray(s.designs)||!Array.isArray(s.entries))throw 0;
+    if(!confirm("Backup se data wapas lao? Abhi wala data isse badal jayega."))return;
+    state={designs:s.designs,entries:s.entries};save();render();toast("Backup wapas aa gaya ✅")}
+    catch(e){toast("Ye sahi backup file nahi hai")}};
+  r.readAsText(f);ev.target.value=""}
+function clearAll(){
+  if(!confirm("Saara data delete karna hai? Pehle backup le lo."))return;
+  if(!confirm("Pakka? Saare design aur entries delete ho jayengi."))return;
+  state={designs:[],entries:[]};save();tab="home";render();toast("Saara data delete ho gaya");
+}
+function loadSample(){
+  if(state.entries.length&&!confirm("Sample data tumhare data ke saath jud jayega. Chalega?"))return;
+  const t=todayISO(),d1=uid(),d2=uid();
+  state.designs.push(
+    {id:d1,createdAt:Date.now(),name:"Cargo Pant (Sample)",sellRate:549,costRate:240,perPieceKharcha:152,returnCharge:80},
+    {id:d2,createdAt:Date.now(),name:"Oversized T-Shirt (Sample)",sellRate:399,costRate:150,perPieceKharcha:90,returnCharge:70});
+  const snap=(id,name,qty,pp,extra)=>Object.assign({designId:id,designName:name,qty,profitPerPiece:pp,chargePerPiece:0},extra||{});
+  state.entries.push(
+    {id:uid(),createdAt:Date.now(),type:"order",date:t,rows:[snap(d1,"Cargo Pant (Sample)",10,157),snap(d2,"Oversized T-Shirt (Sample)",5,159)]},
+    {id:uid(),createdAt:Date.now()+1,type:"return",date:t,rows:[
+      snap(d1,"Cargo Pant (Sample)",2,157,{returnType:"customer",chargePerPiece:80}),
+      snap(d2,"Oversized T-Shirt (Sample)",1,159,{returnType:"courier",chargePerPiece:0})]});
+  save();tab="home";range="today";render();
+  toast("Sample aa gaya — 15 gaye, 3 return, net profit ₹2,205");
+}
+render();
+</script>
+</body>
+</html>
