@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Seller Hisaab">
 <title>Seller Hisaab — A to Z Collection</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -103,6 +106,37 @@ td:last-child,th:last-child{text-align:right}
 .swatch.on{border-color:var(--txt);transform:scale(1.08)}
 .modeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .modeRow button.on{background:var(--acc);color:var(--onacc);font-weight:800;border-color:var(--acc)}
+/* Glass bottom bar (iPhone jaisa floating glass pill) + smooth animations */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom));transition:background-color .35s ease,color .35s ease}
+header{-webkit-backdrop-filter:blur(14px) saturate(160%)}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:736px;margin:0 auto;border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:7px;background:rgba(21,27,45,.55);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 14px 36px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28);animation:navUp .45s cubic-bezier(.22,1,.36,1) both}
+html[data-mode="light"] nav{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.75);box-shadow:0 14px 36px rgba(60,80,140,.20),inset 0 1px 0 rgba(255,255,255,.9)}
+nav button{border-radius:19px;transition:background-color .25s ease,color .25s ease,transform .18s ease}
+nav button.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.18)}
+html[data-mode="light"] nav button.on{background:rgba(255,255,255,.75)}
+nav button.on .ic{animation:icPop .35s cubic-bezier(.34,1.56,.64,1) both}
+button{transition:transform .16s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+button:active{transform:scale(.96)}
+.chip{transition:transform .18s ease,background-color .25s ease,color .25s ease}
+.chip.on{animation:icPop .3s cubic-bezier(.34,1.56,.64,1) both}
+main>*{animation:pageIn .38s cubic-bezier(.22,1,.36,1) both}
+main>*:nth-child(2){animation-delay:.04s}main>*:nth-child(3){animation-delay:.08s}main>*:nth-child(4){animation-delay:.12s}main>*:nth-child(5){animation-delay:.16s}main>*:nth-child(n+6){animation-delay:.2s}
+.ring{animation:ringPop .5s cubic-bezier(.34,1.4,.64,1) both}
+.ring circle{transition:stroke-dashoffset .7s cubic-bezier(.22,1,.36,1),stroke .35s ease}
+.modalWrap.open .modal{animation:sheetUp .42s cubic-bezier(.22,1.2,.36,1) both}
+.toast{transition:opacity .25s ease,transform .25s ease}
+.card,.item,.dash,.hero,.empty{transition:background-color .35s ease,border-color .35s ease}
+.btnCancel{background:linear-gradient(90deg,#f59e0b,#dc2626);border:0;font-weight:700;color:#fff}
+.pill.cancel{background:#451a03;color:#fcd34d}
+.bigBtns3{grid-template-columns:1fr 1fr 1fr}
+.bigBtns3 button{font-size:14.5px;padding:16px 4px}
+.live.cancelLive{background:#2d1a05;border-color:#7c4a03}
+@keyframes navUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes icPop{0%{transform:scale(.8)}55%{transform:scale(1.22)}100%{transform:scale(1)}}
+@keyframes ringPop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+@keyframes sheetUp{from{transform:translateY(46px);opacity:.4}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -168,6 +202,7 @@ function profitPerPiece(d){return num(d.sellRate)-num(d.costRate)-num(d.perPiece
    Return aaya : sirf − qty × return charge (profit wapas minus NAHI hota)
    Courier return me charge ₹0, customer return me charge lagta hai. */
 function entryTotal(e){
+  if(e.type==="cancel")return 0; // Cancel ka profit/loss ₹0, sirf count
   return e.rows.reduce((s,r)=>{
     return s+(e.type==="order"
       ? num(r.qty)*num(r.profitPerPiece)
@@ -186,13 +221,14 @@ function inRange(date,r){
 }
 function stats(r){
   const es=state.entries.filter(e=>inRange(e.date,r));
-  let gaye=0,orderProfit=0,retCust=0,retCourier=0,chargeLoss=0;
+  let gaye=0,orderProfit=0,retCust=0,retCourier=0,chargeLoss=0,cancel=0;
   const byDesign={};
   es.forEach(e=>e.rows.forEach(row=>{
     const q=num(row.qty),pp=num(row.profitPerPiece);
     const k=row.designId||row.designName;
-    byDesign[k]=byDesign[k]||{name:row.designName,gaye:0,ret:0,net:0};
+    byDesign[k]=byDesign[k]||{name:row.designName,gaye:0,ret:0,cancel:0,net:0};
     if(e.type==="order"){gaye+=q;orderProfit+=q*pp;byDesign[k].gaye+=q;byDesign[k].net+=q*pp}
+    else if(e.type==="cancel"){cancel+=q;byDesign[k].cancel+=q}
     else{
       if(row.returnType==="courier")retCourier+=q;else retCust+=q;
       chargeLoss+=q*num(row.chargePerPiece);
@@ -200,7 +236,7 @@ function stats(r){
     }
   }));
   const retTotal=retCust+retCourier;
-  return{gaye,orderProfit,retCust,retCourier,retTotal,chargeLoss,
+  return{gaye,orderProfit,retCust,retCourier,retTotal,chargeLoss,cancel,
     netPieces:gaye-retTotal,netProfit:orderProfit-chargeLoss,
     returnRate:gaye?Math.round(retTotal/gaye*100):0,
     byDesign:Object.values(byDesign).sort((a,b)=>b.net-a.net)};
@@ -211,25 +247,6 @@ function returnedQtyFor(entryId,designId){
   return state.entries.filter(e=>e.type==="return"&&e.sourceEntryId===entryId)
     .reduce((sum,e)=>sum+e.rows.filter(r=>!designId||r.designId===designId)
       .reduce((a,r)=>a+num(r.qty),0),0);
-}
-function deliverySummary(){
-  let pending=0,delivered=0;
-  state.entries.filter(e=>e.type==="order").forEach(e=>{
-    const pieces=e.rows.reduce((a,r)=>a+num(r.qty),0);
-    const left=Math.max(pieces-returnedQtyFor(e.id),0);
-    if(e.status==="delivered")delivered+=left;else pending+=left;
-  });
-  return{pending,delivered};
-}
-function markDelivered(id){
-  const e=state.entries.find(x=>x.id===id);if(!e)return;
-  e.status="delivered";e.deliveredAt=todayISO();e.updatedAt=Date.now();
-  save();closeModal();render();toast("✅ Delivered mark ho gaya");
-}
-function undoDelivered(id){
-  const e=state.entries.find(x=>x.id===id);if(!e)return;
-  e.status="gaya";delete e.deliveredAt;e.updatedAt=Date.now();
-  save();render();toast("Delivered hata diya — order phir pending hai");
 }
 function openReturnFromOrder(id){
   const e=state.entries.find(x=>x.id===id);if(!e)return;
@@ -253,18 +270,16 @@ function viewHome(){
     Design ka naam aur rate <b>ek baar</b> daal do —<br>phir roz bas select karke kitne gaye, kitne return aaye, ye likhna hai.<br><br>
     <button class="btn" onclick="openDesignForm()">➕ Pehla design add karo</button><br><br>
     <button onclick="loadSample()">Sample se try karo</button></div>`;
-  const s=stats(range), today=stats("today"), del=deliverySummary();
+  const s=stats(range), today=stats("today");
   const rangeLabel=RANGES.find(r=>r[0]===range)[1];
   const recent=[...state.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.createdAt-a.createdAt).slice(0,5);
-  const deliveredToday=state.entries.filter(e=>e.type==="order"&&e.status==="delivered"&&e.deliveredAt===todayISO())
-    .reduce((a,e)=>a+Math.max(e.rows.reduce((x,r)=>x+num(r.qty),0)-returnedQtyFor(e.id),0),0);
   const ringTotal=Math.max(today.gaye+today.retTotal,1);
   const ringGaye=today.gaye/ringTotal*100, C=2*Math.PI*50;
   return `
   <div class="dash">
     <div class="dashLines">
       <div class="dl"><span>📦 Order gaye</span><b>${today.gaye} pc · <span class="green">+${inr(today.orderProfit)}</span></b></div>
-      <div class="dl"><span>✅ Delivered aaye</span><b>${deliveredToday} pc</b></div>
+      <div class="dl"><span>❌ Cancel hue</span><b>${today.cancel} pc · ₹0</b></div>
       <div class="dl"><span>↩️ Return aaye</span><b>${today.retTotal} pc · <span class="red">${inr(-today.chargeLoss)}</span></b></div>
       <div class="dl"><span>💰 Aaj ka net</span><b class="${today.netProfit>=0?"green":"red"}">${inr(today.netProfit)}</b></div>
     </div>
@@ -280,18 +295,19 @@ function viewHome(){
     </div>
     <div class="ringLegend"><span class="dot" style="background:var(--acc)"></span>Gaye ${today.gaye} &nbsp;<span class="dot" style="background:var(--bad)"></span>Return ${today.retTotal}</div></div>
   </div>
-  <div class="bigBtns">
+  <div class="bigBtns bigBtns3">
     <button class="btn" onclick="openEntryForm('order')">📦 Order gaya</button>
+    <button class="btnCancel" onclick="openEntryForm('cancel')">❌ Cancel</button>
     <button class="btnRet" onclick="openEntryForm('return')">↩️ Return aaya</button>
   </div>
   <div class="chips">${RANGES.map(r=>`<button class="chip ${range===r[0]?"on":""}" onclick="range='${r[0]}';render()">${r[1]}</button>`).join("")}</div>
   <div class="hero ${s.netProfit<0?"loss":""}"><small>${rangeLabel} ka net ${s.netProfit>=0?"profit":"loss"}</small>
     <div class="big">${inr(s.netProfit)}</div>
     <div class="sub">Order se profit ${inr(s.orderProfit)} · Return charge loss ${inr(-s.chargeLoss)}<br>
-    Aaj ka net: <b>${inr(today.netProfit)}</b> (${today.gaye} gaye, ${today.retTotal} return)<br>Delivered pending: <b>${del.pending} pc</b> · Delivered ho gaye: <b>${del.delivered} pc</b></div></div>
+    Aaj ka net: <b>${inr(today.netProfit)}</b> (${today.gaye} gaye, ${today.cancel} cancel, ${today.retTotal} return)</div></div>
   <h2 class="sec">Design wise hisaab</h2>
-  <div class="card">${s.byDesign.length?`<table><tr><th>Design</th><th>Gaye</th><th>Return</th><th>Profit/Loss</th></tr>
-    ${s.byDesign.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.gaye}</td><td>${d.ret}</td><td class="${d.net>=0?"green":"red"}"><b>${inr(d.net)}</b></td></tr>`).join("")}</table>`
+  <div class="card">${s.byDesign.length?`<table><tr><th>Design</th><th>Gaye</th><th>Cancel</th><th>Return</th><th>Profit/Loss</th></tr>
+    ${s.byDesign.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.gaye}</td><td>${d.cancel}</td><td>${d.ret}</td><td class="${d.net>=0?"green":"red"}"><b>${inr(d.net)}</b></td></tr>`).join("")}</table>`
     :`<div class="meta">Is time me koi entry nahi hai. Upar se order add karo.</div>`}</div>
   <h2 class="sec">Recent entries <button class="smallBtn" onclick="go('entries')">Sab dekho →</button></h2>
   ${recent.length?recent.map(entryCard).join(""):`<div class="empty">Abhi koi entry nahi hai.</div>`}
@@ -303,19 +319,16 @@ function entryCard(e){
   const pieces=e.rows.reduce((sum,r)=>sum+num(r.qty),0);
   const retQty=isOrder?returnedQtyFor(e.id):0;
   const allReturned=isOrder&&pieces>0&&retQty>=pieces;
-  const badge=!isOrder?`<span class="pill ret">↩️ Return aaya</span>`
+  const badge=e.type==="cancel"?`<span class="pill cancel">❌ Cancel hua</span>`
+    :!isOrder?`<span class="pill ret">↩️ Return aaya</span>`
     :allReturned?`<span class="pill ret">↩️ Sab return ho gaya</span>`
-    :e.status==="delivered"?`<span class="pill">✅ Delivered</span>`
-    :`<span class="pill">📦 Gaya — delivered pending</span>`;
+    :`<span class="pill">📦 Order gaya</span>`;
   return `<div class="item">
     <div class="itemTop"><div>${badge}
-      <div class="meta">${fmtDate(e.date)} · ${pieces} pieces${isOrder&&retQty&&!allReturned?" · "+retQty+" return ho gaya":""}${e.status==="delivered"&&e.deliveredAt?" · Delivered "+fmtDate(e.deliveredAt):""}</div></div>
-      <div class="money ${total>=0?"green":"red"}">${total>=0?"+":""}${inr(total)}</div></div>
-    <div class="lines">${e.rows.map(r=>`${esc(r.designName)} × <b>${r.qty}</b>${!isOrder?` <span class="meta">(${r.returnType==="courier"?"Courier return · free":"Customer return · charge "+inr(r.chargePerPiece)+"/pc"})</span>`:""}${r.codes&&r.codes.length?` <span class="meta">· 📷 ${r.codes.length} QR save</span>`:""}`).join("<br>")}</div>
+      <div class="meta">${fmtDate(e.date)} · ${pieces} pieces${isOrder&&retQty&&!allReturned?" · "+retQty+" return ho gaya":""}</div></div>
+      <div class="money ${e.type==="cancel"?"amber":total>=0?"green":"red"}">${e.type==="cancel"?"₹0":(total>=0?"+":"")+inr(total)}</div></div>
+    <div class="lines">${e.rows.map(r=>`${esc(r.designName)} × <b>${r.qty}</b>${e.type==="return"?` <span class="meta">(${r.returnType==="courier"?"Courier return · free":"Customer return · charge "+inr(r.chargePerPiece)+"/pc"})</span>`:""}${r.codes&&r.codes.length?` <span class="meta">· 📷 ${r.codes.length} QR save</span>`:""}`).join("<br>")}</div>
     ${isOrder&&!allReturned?`<div class="row">
-      ${e.status==="delivered"
-        ?`<button class="smallBtn" onclick="undoDelivered('${e.id}')">↩ Delivered undo</button>`
-        :`<button class="smallBtn btn" onclick="markDelivered('${e.id}')">✅ Delivered</button>`}
       <button class="smallBtn btnRet" onclick="openReturnFromOrder('${e.id}')">↩️ Return aaya</button></div>`:""}
     <div class="row"><button class="smallBtn" onclick="openEntryForm('${e.type}','${e.id}')">✏️ Edit</button>
     <button class="smallBtn btnDanger" onclick="delEntry('${e.id}')">Delete</button></div></div>`;
@@ -325,9 +338,10 @@ function viewEntries(){
   let list=[...state.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.createdAt-a.createdAt);
   if(entryFilter!=="all")list=list.filter(e=>e.type===entryFilter);
   return `<h2 class="sec" style="margin-top:2px">Saari Entries</h2>
-  <div class="bigBtns"><button class="btn" onclick="openEntryForm('order')">📦 Order gaya</button>
+  <div class="bigBtns bigBtns3"><button class="btn" onclick="openEntryForm('order')">📦 Order gaya</button>
+  <button class="btnCancel" onclick="openEntryForm('cancel')">❌ Cancel</button>
   <button class="btnRet" onclick="openEntryForm('return')">↩️ Return aaya</button></div>
-  <div class="chips">${[["all","Sab"],["order","📦 Order"],["return","↩️ Return"]].map(f=>`<button class="chip ${entryFilter===f[0]?"on":""}" onclick="entryFilter='${f[0]}';render()">${f[1]}</button>`).join("")}</div>
+  <div class="chips">${[["all","Sab"],["order","📦 Order"],["cancel","❌ Cancel"],["return","↩️ Return"]].map(f=>`<button class="chip ${entryFilter===f[0]?"on":""}" onclick="entryFilter='${f[0]}';render()">${f[1]}</button>`).join("")}</div>
   ${list.length?list.map(entryCard).join(""):`<div class="empty">Koi entry nahi hai.</div>`}`;
 }
 
@@ -423,7 +437,7 @@ function rowHtml(type,row){
     <button class="del btnDanger" onclick="this.closest('.entryRow').remove();entryLive('${type}')">✕</button>
     <label style="margin-top:0">Design select karo</label>
     <select class="rDesign" onchange="rowChanged(this,'${type}')">${state.designs.map(x=>`<option value="${x.id}" ${x.id===selId?"selected":""}>${esc(x.name)} — profit ${inr(profitPerPiece(x))}/pc</option>`).join("")}</select>
-    <label>${type==="order"?"Kitne gaye? (pieces)":"Kitne return aaye? (pieces)"}</label>
+    <label>${type==="order"?"Kitne gaye? (pieces)":type==="cancel"?"Kitne cancel hue? (pieces)":"Kitne return aaye? (pieces)"}</label>
     <div class="stepper"><button onclick="stepQty(this,-1,'${type}')">−</button>
       <input class="rQty" type="number" inputmode="numeric" value="${row.qty||1}" oninput="entryLive('${type}')">
       <button onclick="stepQty(this,1,'${type}')">+</button></div>
@@ -447,23 +461,21 @@ function openEntryForm(type,id,presetDesignId,sourceEntry){
   const rows=e?e.rows:sourceEntry
     ?sourceEntry.rows.map(r=>({designId:r.designId,qty:Math.max(num(r.qty)-returnedQtyFor(sourceEntry.id,r.designId),0)||1}))
     :[{designId:presetDesignId||undefined,qty:1}];
-  openModal(`<h3>${type==="order"?"📦 Order gaya":"↩️ Return aaya"}${e?" — Edit":""}</h3>
+  openModal(`<h3>${type==="order"?"📦 Order gaya":type==="cancel"?"❌ Order Cancel":"↩️ Return aaya"}${e?" — Edit":""}</h3>
   <div class="hint">${type==="order"
     ?"Design select karo, phir niche <b>QR scan</b> karke parcel scan karte jao — quantity khud badhegi aur QR code save ho jayega. Ya kitne gaye haath se likh do."
+    :type==="cancel"?"Jo order cancel hue, wo yahan add karo. Design select karo, kitne cancel hue likho (chaaho toh QR scan bhi kar sakte ho). <b>Cancel ka profit/loss ₹0</b> — sirf ginti rahegi."
     :(sourceEntry?"Ye return usi order se jud jayega. Jitne pieces return aaye utni quantity rakho, baaki design ki row ✕ se hata do. ":"")+"Design select karo, kitne return aaye aur return type batao. <b>Customer return</b> par charge lagega, <b>courier return free</b> hai."}</div>
   <label>Date</label><input id="eDate" type="date" value="${e?e.date:todayISO()}">
   ${type==="return"&&!e?`<button class="scanBtn" style="font-size:16px;padding:15px" onclick="scanForReturn()">📷 QR scan karke return karo — design khud aa jayega</button>`:""}
   <div id="rows">${rows.map(r=>rowHtml(type,r)).join("")}</div>
   <div class="row"><button onclick="addRow('${type}')">➕ Ek aur design add karo</button></div>
-  <div class="live ${type==="return"?"retLive":""}" id="entryLive"></div>
-  <div class="row"><button class="${type==="order"?"btn":"btnRet"}" onclick="saveEntry('${type}','${e?e.id:""}')">💾 Save karo</button>
+  <div class="live ${type==="return"?"retLive":type==="cancel"?"cancelLive":""}" id="entryLive"></div>
+  <div class="row"><button class="${type==="order"?"btn":type==="cancel"?"btnCancel":"btnRet"}" onclick="saveEntry('${type}','${e?e.id:""}')">💾 Save karo</button>
   <button onclick="closeModal()">Cancel</button></div>
   ${e&&type==="order"?`<div class="row">
-    ${e.status==="delivered"
-      ?`<button class="btn" disabled style="opacity:.6">✅ Delivered ho gaya</button>`
-      :`<button class="btn" onclick="markDelivered('${e.id}')">✅ Delivered</button>`}
     <button class="btnRet" onclick="openReturnFromOrder('${e.id}')">↩️ Return aaya</button></div>
-    <div class="hint" style="margin-top:8px">Delivered / Return button dabane se pehle upar ke changes Save kar lena.</div>`:""}`);
+    <div class="hint" style="margin-top:8px">Return button dabane se pehle upar ke changes Save kar lena.</div>`:""}`);
   entryLive(type);
 }
 function addRow(type){
@@ -507,7 +519,9 @@ function entryLive(type){
   const el=document.getElementById("entryLive");if(!el)return;
   const rows=collectRows(type);
   const pieces=rows.reduce((s,r)=>s+r.qty,0);
-  if(type==="order"){
+  if(type==="cancel"){
+    el.innerHTML=`Kul <b>${pieces} pieces</b> cancel<br>Profit/Loss: <b class="amber" style="font-size:19px">₹0</b><br><span class="meta">Cancel se hisaab nahi badlega, sirf ginti rahegi.</span>`;
+  }else if(type==="order"){
     const profit=rows.reduce((s,r)=>s+r.qty*r.profitPerPiece,0);
     el.innerHTML=`Kul <b>${pieces} pieces</b> gaye<br>Profit: <b class="${profit>=0?"green":"red"}" style="font-size:19px">${profit>=0?"+":""}${inr(profit)}</b>`;
   }else{
@@ -536,12 +550,13 @@ function saveEntry(type,id){
   for(const code of allCodes){
     if(type==="order"&&findCodeInOrders(code,id)){toast("⚠️ Ye parcel pehle se add hai: "+code.slice(0,30));return}
     if(type==="return"&&codeAlreadyReturned(code,id)){toast("⚠️ Is QR ka return pehle se ho chuka hai");return}
+    if(type==="cancel"&&codeAlreadyCancelled(code,id)){toast("⚠️ Ye QR pehle se cancel me add hai");return}
   }
   const data={type,date:fv("eDate")||todayISO(),rows,updatedAt:Date.now()};
   if(type==="return"&&pendingSourceEntryId&&!id)data.sourceEntryId=pendingSourceEntryId;
   if(id){Object.assign(state.entries.find(e=>e.id===id),data);toast("Entry update ho gayi ✅")}
   else{state.entries.push({id:uid(),createdAt:Date.now(),...data});
-    toast(type==="order"?"Order save ho gaya 📦 Profit jud gaya":"Return save ho gaya ↩️ Loss minus ho gaya")}
+    toast(type==="order"?"Order save ho gaya 📦 Profit jud gaya":type==="cancel"?"Cancel save ho gaya ❌ Hisaab ₹0 raha":"Return save ho gaya ↩️ Loss minus ho gaya")}
   pendingSourceEntryId=null;
   save();closeModal();render();
 }
@@ -575,6 +590,10 @@ function findCodeInOrders(code,excludeEntryId){
   }
   return null;
 }
+function codeAlreadyCancelled(code,excludeEntryId){
+  return state.entries.some(e=>e.type==="cancel"&&e.id!==excludeEntryId&&
+    e.rows.some(r=>(r.codes||[]).includes(code)));
+}
 function codeAlreadyReturned(code,excludeEntryId){
   return state.entries.some(e=>e.type==="return"&&e.id!==excludeEntryId&&
     e.rows.some(r=>(r.codes||[]).includes(code)));
@@ -585,11 +604,13 @@ function codeInCurrentForm(code){
 function scanForRow(btn,type){
   const rowEl=btn.closest(".entryRow");
   const design=designById(rowEl.querySelector(".rDesign").value);
-  openScanner((type==="order"?"📦 ":"↩️ ")+(design?design.name:"")+" — QR scan karo",code=>{
+  openScanner((type==="order"?"📦 ":type==="cancel"?"❌ ":"↩️ ")+(design?design.name:"")+" — QR scan karo",code=>{
     if(codeInCurrentForm(code))return{ok:false,msg:"⚠️ Ye QR is entry me pehle se scan ho chuka hai"};
     if(type==="order"){
       const found=findCodeInOrders(code,currentEntryId);
       if(found)return{ok:false,msg:"⚠️ Ye parcel pehle se add hai ("+found.row.designName+", "+fmtDate(found.entry.date)+")"};
+    }else if(type==="cancel"){
+      if(codeAlreadyCancelled(code,currentEntryId))return{ok:false,msg:"⚠️ Ye QR pehle se cancel me add hai"};
     }else{
       if(codeAlreadyReturned(code,currentEntryId))return{ok:false,msg:"⚠️ Is QR ka return pehle se ho chuka hai"};
       const found=findCodeInOrders(code);
@@ -724,7 +745,7 @@ function scanFromPhoto(ev){
 /* ---------- Share / Backup / Sample ---------- */
 function shareSummary(){
   const s=stats(range),label=RANGES.find(r=>r[0]===range)[1];
-  const text=`*A to Z Collection — ${label} ka Hisaab*\nGaye: ${s.gaye} pc · Return: ${s.retTotal} pc (Customer ${s.retCust}, Courier ${s.retCourier})\nNet bike: ${s.netPieces} pc\nOrder profit: ${inr(s.orderProfit)}\nReturn charge loss: ${inr(-s.chargeLoss)}\n*Net ${s.netProfit>=0?"Profit":"Loss"}: ${inr(s.netProfit)}*`;
+  const text=`*A to Z Collection — ${label} ka Hisaab*\nGaye: ${s.gaye} pc · Cancel: ${s.cancel} pc · Return: ${s.retTotal} pc (Customer ${s.retCust}, Courier ${s.retCourier})\nNet bike: ${s.netPieces} pc\nOrder profit: ${inr(s.orderProfit)}\nReturn charge loss: ${inr(-s.chargeLoss)}\n*Net ${s.netProfit>=0?"Profit":"Loss"}: ${inr(s.netProfit)}*`;
   window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
 }
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
