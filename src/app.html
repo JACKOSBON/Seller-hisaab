@@ -7,19 +7,23 @@
 <title>Seller Hisaab — A to Z Collection</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0b0f1a;--card:#151b2d;--card2:#1b2338;--line:#273152;--txt:#f2f5ff;--mut:#9aa6c7;--acc:#22c55e;--warn:#f59e0b;--bad:#ef4444;--blue:#38bdf8}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1b5e 0,transparent 60%),radial-gradient(700px 400px at -10% 0,#06351f 0,transparent 55%),var(--bg);color:var(--txt);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,15,26,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+:root{--bg:#0b0f1a;--card:#151b2d;--card2:#1b2338;--line:#273152;--txt:#f2f5ff;--mut:#9aa6c7;--acc:#22c55e;--acc2:#059669;--warn:#f59e0b;--bad:#ef4444;--blue:#38bdf8;--input:#0d1322;--nav:rgba(13,18,32,.96);--head:rgba(11,15,26,.88);--modal:#121830;--soft:#0f1626;--onacc:#04150a}
+html[data-accent="violet"]{--acc:#a78bfa;--acc2:#7c3aed;--onacc:#1b1035}
+html[data-accent="blue"]{--acc:#38bdf8;--acc2:#0284c7;--onacc:#03202e}
+html[data-accent="orange"]{--acc:#fb923c;--acc2:#ea580c;--onacc:#2e1503}
+html[data-mode="light"]{--bg:#f4f6fb;--card:#ffffff;--card2:#eef1f8;--line:#dde3f0;--txt:#131a2a;--mut:#66738f;--input:#ffffff;--nav:rgba(255,255,255,.96);--head:rgba(244,246,251,.9);--modal:#ffffff;--soft:#f7f9fd}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;padding:calc(14px + env(safe-area-inset-top)) 16px 10px;background:var(--head);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .brand h1{font-size:20px;margin:0}.brand h1 span{background:linear-gradient(90deg,var(--acc),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand p{margin:2px 0 0;color:var(--mut);font-size:12px}
 .badge{font-size:11px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mut);white-space:nowrap}
 main{padding:14px;max-width:760px;margin:0 auto}
-.hero{background:linear-gradient(135deg,#14532d,#1e1b4b 75%);border:1px solid #2f4a3a;border-radius:20px;padding:18px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,var(--acc2),var(--card2) 80%);border:1px solid var(--line);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px}
 .hero.loss{background:linear-gradient(135deg,#4c0519,#1e1b4b 75%);border-color:#5b1a2e}
-.hero small{color:#bbf7d0;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.hero small{color:rgba(255,255,255,.85);font-size:12px;text-transform:uppercase;letter-spacing:1px}
 .hero .big{font-size:36px;font-weight:800;margin:4px 0}
-.hero .sub{color:#c7d2fe;font-size:13px;line-height:1.6}
+.hero .sub{color:rgba(255,255,255,.88);font-size:13px;line-height:1.6}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px}
 .card small{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
@@ -29,7 +33,7 @@ main{padding:14px;max-width:760px;margin:0 auto}
 h2.sec{font-size:16px;margin:18px 2px 10px;display:flex;justify-content:space-between;align-items:center}
 button{font:inherit;cursor:pointer;border-radius:12px;padding:11px 14px;background:var(--card2);color:var(--txt);border:1px solid var(--line);min-height:44px}
 button:active{transform:scale(.98)}
-.btn{background:linear-gradient(90deg,#16a34a,#059669);border:0;font-weight:700;color:#fff}
+.btn{background:linear-gradient(90deg,var(--acc),var(--acc2));border:0;font-weight:700;color:#fff}
 .btnRet{background:linear-gradient(90deg,#dc2626,#9333ea);border:0;font-weight:700;color:#fff}
 .btnDanger{background:#3b1220;color:#fda4af;border-color:#5b1a2e}
 .smallBtn{padding:7px 10px;min-height:36px;font-size:13px;border-radius:10px}
@@ -43,26 +47,26 @@ button:active{transform:scale(.98)}
 .pill.ret{background:#3b1220;color:#fda4af}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row button{flex:1}
 .money{font-weight:800;font-size:17px;text-align:right;white-space:nowrap}
-input,select,textarea{width:100%;font:inherit;background:#0d1322;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px}
+input,select,textarea{width:100%;font:inherit;background:var(--input);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:46px}
 input:disabled{opacity:.45}
 label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 6px}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;padding:8px 14px;min-height:38px;border-radius:999px;font-size:13.5px}
-.chip.on{background:var(--acc);color:#04150a;font-weight:800;border-color:var(--acc)}
+.chip.on{background:var(--acc);color:var(--onacc);font-weight:800;border-color:var(--acc)}
 .empty{text-align:center;color:var(--mut);padding:30px 16px;border:1px dashed var(--line);border-radius:16px;line-height:1.7}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(13,18,32,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{background:none;border:0;color:var(--mut);font-size:12px;padding:7px 2px;min-height:52px;border-radius:12px}
 nav button .ic{display:block;font-size:21px;margin-bottom:2px}
-nav button.on{color:#fff;background:#1c2745}
+nav button.on{color:var(--acc);background:var(--card2)}
 .modalWrap{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.65);display:none;align-items:flex-end}
 .modalWrap.open{display:flex}
-.modal{background:#121830;width:100%;max-width:760px;margin:0 auto;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.modal{background:var(--modal);width:100%;max-width:760px;margin:0 auto;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:1px solid var(--line)}
 .modal h3{margin:0 0 4px;font-size:19px}
 .hint{color:var(--mut);font-size:13px;line-height:1.55}
 .live{background:#0d2b1a;border:1px solid #14532d;border-radius:12px;padding:12px;margin-top:14px;font-size:14.5px;line-height:1.75}
 .live.retLive{background:#2d0f16;border-color:#5b1a2e}
-.entryRow{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin-top:12px;background:#0f1626}
+.entryRow{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;margin-top:12px;background:var(--soft)}
 .entryRow .del{float:right;min-height:32px;padding:4px 9px;font-size:12px}
 .stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
 .stepper button{font-size:20px;padding:8px;min-height:46px}
@@ -75,11 +79,30 @@ td:last-child,th:last-child{text-align:right}
 .scanBtn{width:100%;margin-top:10px;background:linear-gradient(90deg,#0ea5e9,#7c3aed);border:0;font-weight:700;color:#fff}
 .scannerWrap{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:14px}
 .scannerWrap.open{display:flex}
-.scanner{background:#121830;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:20px;padding:16px;border:1px solid var(--line)}
+.scanner{background:var(--modal);width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:20px;padding:16px;border:1px solid var(--line)}
 .scanner video{width:100%;border-radius:14px;background:#000;aspect-ratio:4/3;object-fit:cover}
 .scanMsg{border-radius:12px;padding:11px;margin-top:10px;font-size:14px;line-height:1.5;background:#0d2b1a;border:1px solid #14532d}
 .scanMsg.bad{background:#2d0f16;border-color:#5b1a2e}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:#052e16;color:#bbf7d0;border:1px solid #166534;padding:11px 16px;border-radius:999px;font-size:14px;display:none;max-width:92vw;text-align:center}
+.dash{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.dashLines{flex:1;min-width:0}
+.dashLines .dl{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.dashLines .dl:last-child{border-bottom:0}
+.dashLines .dl b{white-space:nowrap}
+.dashLines .dl span{color:var(--mut)}
+.ringWrap{text-align:center;margin-top:6px;flex-shrink:0}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{transform:rotate(-90deg)}
+.ringCenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringCenter .n{font-size:27px;font-weight:800;line-height:1}
+.ringCenter .l{font-size:10.5px;color:var(--mut);margin-top:3px}
+.ringLegend{font-size:11px;color:var(--mut);margin-top:7px;line-height:1.6}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.swatches{display:flex;gap:12px;margin:10px 0 4px}
+.swatch{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:0;min-height:46px}
+.swatch.on{border-color:var(--txt);transform:scale(1.08)}
+.modeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.modeRow button.on{background:var(--acc);color:var(--onacc);font-weight:800;border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -112,6 +135,13 @@ td:last-child,th:last-child{text-align:right}
 const KEY="seller_hisaab_v2";
 let state=load();
 let tab="home", range="month", entryFilter="all", pendingSourceEntryId=null, currentEntryId=null;
+let ui={mode:"dark",accent:"green"};
+try{ui={...ui,...JSON.parse(localStorage.getItem("seller_hisaab_ui")||"{}")}}catch(e){}
+function applyUI(){document.documentElement.dataset.mode=ui.mode;document.documentElement.dataset.accent=ui.accent;
+  localStorage.setItem("seller_hisaab_ui",JSON.stringify(ui))}
+applyUI();
+function setMode(m){ui.mode=m;applyUI();render()}
+function setAccent(a){ui.accent=a;applyUI();render()}
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));
     if(s&&Array.isArray(s.designs))return{designs:s.designs||[],entries:s.entries||[]}}catch(e){}
@@ -207,12 +237,12 @@ function openReturnFromOrder(id){
 }
 
 /* ---------- Views ---------- */
-const TABS=[["home","💰","Hisaab"],["entries","📒","Entries"],["designs","👕","Designs"]];
+const TABS=[["home","🏠","Home"],["entries","📒","Entries"],["designs","👕","Designs"],["settings","⚙️","Settings"]];
 const RANGES=[["today","Aaj"],["month","Is mahine"],["last30","30 din"],["all","Sab time"]];
 function render(){
   document.getElementById("dateBadge").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"});
   document.getElementById("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><span class="ic">${t[1]}</span>${t[2]}</button>`).join("");
-  document.getElementById("app").innerHTML=tab==="home"?viewHome():tab==="entries"?viewEntries():viewDesigns();
+  document.getElementById("app").innerHTML=tab==="home"?viewHome():tab==="entries"?viewEntries():tab==="designs"?viewDesigns():viewSettings();
   window.scrollTo(0,0);
 }
 function go(t){tab=t;render()}
@@ -226,7 +256,30 @@ function viewHome(){
   const s=stats(range), today=stats("today"), del=deliverySummary();
   const rangeLabel=RANGES.find(r=>r[0]===range)[1];
   const recent=[...state.entries].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.createdAt-a.createdAt).slice(0,5);
+  const deliveredToday=state.entries.filter(e=>e.type==="order"&&e.status==="delivered"&&e.deliveredAt===todayISO())
+    .reduce((a,e)=>a+Math.max(e.rows.reduce((x,r)=>x+num(r.qty),0)-returnedQtyFor(e.id),0),0);
+  const ringTotal=Math.max(today.gaye+today.retTotal,1);
+  const ringGaye=today.gaye/ringTotal*100, C=2*Math.PI*50;
   return `
+  <div class="dash">
+    <div class="dashLines">
+      <div class="dl"><span>📦 Order gaye</span><b>${today.gaye} pc · <span class="green">+${inr(today.orderProfit)}</span></b></div>
+      <div class="dl"><span>✅ Delivered aaye</span><b>${deliveredToday} pc</b></div>
+      <div class="dl"><span>↩️ Return aaye</span><b>${today.retTotal} pc · <span class="red">${inr(-today.chargeLoss)}</span></b></div>
+      <div class="dl"><span>💰 Aaj ka net</span><b class="${today.netProfit>=0?"green":"red"}">${inr(today.netProfit)}</b></div>
+    </div>
+    <div class="ringWrap"><div class="ring">
+      <svg width="118" height="118" viewBox="0 0 118 118">
+        <circle cx="59" cy="59" r="50" fill="none" stroke="var(--line)" stroke-width="11"/>
+        <circle cx="59" cy="59" r="50" fill="none" stroke="var(--bad)" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${C*(1-today.retTotal/ringTotal)}"/>
+        <circle cx="59" cy="59" r="50" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ringGaye/100)}"/>
+      </svg>
+      <div class="ringCenter"><div class="n">${today.netPieces}</div><div class="l">net pieces<br>aaj</div></div>
+    </div>
+    <div class="ringLegend"><span class="dot" style="background:var(--acc)"></span>Gaye ${today.gaye} &nbsp;<span class="dot" style="background:var(--bad)"></span>Return ${today.retTotal}</div></div>
+  </div>
   <div class="bigBtns">
     <button class="btn" onclick="openEntryForm('order')">📦 Order gaya</button>
     <button class="btnRet" onclick="openEntryForm('return')">↩️ Return aaya</button>
@@ -236,12 +289,6 @@ function viewHome(){
     <div class="big">${inr(s.netProfit)}</div>
     <div class="sub">Order se profit ${inr(s.orderProfit)} · Return charge loss ${inr(-s.chargeLoss)}<br>
     Aaj ka net: <b>${inr(today.netProfit)}</b> (${today.gaye} gaye, ${today.retTotal} return)<br>Delivered pending: <b>${del.pending} pc</b> · Delivered ho gaye: <b>${del.delivered} pc</b></div></div>
-  <div class="grid">
-    <div class="card"><small>Kitne gaye</small><div class="v">${s.gaye} pc</div><div class="s">Order profit ${inr(s.orderProfit)}</div></div>
-    <div class="card"><small>Kitne return</small><div class="v amber">${s.retTotal} pc</div><div class="s">Customer ${s.retCust} · Courier ${s.retCourier}<br>Return rate ${s.returnRate}%</div></div>
-    <div class="card"><small>Net bike</small><div class="v">${s.netPieces} pc</div><div class="s">Gaye − return</div></div>
-    <div class="card"><small>Return charge loss</small><div class="v ${s.chargeLoss?"red":"green"}">${inr(-s.chargeLoss)}</div><div class="s">Sirf customer return par lagta hai</div></div>
-  </div>
   <h2 class="sec">Design wise hisaab</h2>
   <div class="card">${s.byDesign.length?`<table><tr><th>Design</th><th>Gaye</th><th>Return</th><th>Profit/Loss</th></tr>
     ${s.byDesign.map(d=>`<tr><td>${esc(d.name)}</td><td>${d.gaye}</td><td>${d.ret}</td><td class="${d.net>=0?"green":"red"}"><b>${inr(d.net)}</b></td></tr>`).join("")}</table>`
@@ -302,6 +349,22 @@ function viewDesigns(){
     <button onclick="document.getElementById('importFile').click()">⬆️ Backup wapas lao</button></div>
     <div class="row"><button onclick="loadSample()">Sample data</button>
     <button class="btnDanger" onclick="clearAll()">🗑️ Saara data delete</button></div></div>`;
+}
+
+function viewSettings(){
+  const accents=[["green","#22c55e","Hara"],["violet","#a78bfa","Baingani"],["blue","#38bdf8","Neela"],["orange","#fb923c","Narangi"]];
+  return `<h2 class="sec" style="margin-top:2px">⚙️ Settings</h2>
+  <div class="card"><b>Theme color</b><div class="meta">Apna pasandeeda rang chuno — poori app usi rang me ho jayegi.</div>
+    <div class="swatches">${accents.map(a=>`<button class="swatch ${ui.accent===a[0]?"on":""}" style="background:${a[1]}" title="${a[2]}" onclick="setAccent('${a[0]}')"></button>`).join("")}</div>
+    <div class="meta">${accents.map(a=>a[2]).join(" · ")}</div></div>
+  <div class="card" style="margin-top:10px"><b>Light / Dark mode</b>
+    <div class="modeRow"><button class="${ui.mode==="light"?"on":""}" onclick="setMode('light')">☀️ Light</button>
+    <button class="${ui.mode==="dark"?"on":""}" onclick="setMode('dark')">🌙 Dark</button></div></div>
+  <h2 class="sec">Data / Backup</h2>
+  <div class="card"><div class="meta">Data isi phone me save hota hai, offline chalta hai. Hafte me ek baar backup le lena.</div>
+    <div class="row"><button onclick="exportBackup()">⬇️ Backup download</button>
+    <button onclick="document.getElementById('importFile').click()">⬆️ Backup wapas lao</button></div>
+    <div class="row"><button onclick="shareSummary()">📲 WhatsApp par hisaab bhejo</button></div></div>`;
 }
 
 /* ---------- Forms ---------- */
